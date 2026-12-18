@@ -2,13 +2,13 @@
 
 Projeto final do bootcamp de Análise de Dados da TripleTen.
 
-**Objetivo:** identificar os operadores menos eficientes de um serviço de telefonia virtual, para que os supervisores saibam onde agir.
+**Objetivo:** sinalizar, para investigação, os operadores com indicadores de baixa eficiência em um serviço de telefonia virtual, para que os supervisores saibam onde olhar primeiro.
 
-**O que fiz:** limpeza dos dados com decisões justificadas, indicadores ponderados pelo volume de chamadas (chamadas perdidas, tempo de espera e chamadas de saída), regra de ineficiência, testes de hipóteses com correção de Holm, análise de sensibilidade dos limites e apresentação.
+**O que fiz:** limpeza dos dados com decisões justificadas, indicadores ponderados pelo volume de chamadas (chamadas perdidas, tempo de espera e chamadas de saída), regra de triagem, testes de hipóteses com correção de Holm, análise de sensibilidade dos limites e apresentação.
 
 ## 📊 Principais resultados
 
-- 69 operadores ineficientes identificados entre 801 avaliados (8,6%).
+- 69 de 801 operadores avaliados (8,6%) sinalizados pela regra de triagem para investigação. A regra é triagem, não diagnóstico.
 - 99,5% das chamadas recebidas perdidas não tinham operador atribuído, o que aponta um problema de distribuição de chamadas, não só de desempenho individual.
 
 **Dashboard:** [Call Me Maybe: operadores ineficientes (Tableau Public)](https://public.tableau.com/app/profile/julia.rocha1408/viz/CallMeMaybe-OperadoresIneficientesProjetoFinalTripleTen/PainelCallMeMaybe)
@@ -19,6 +19,7 @@ Projeto final do bootcamp de Análise de Dados da TripleTen.
 - Testes de hipóteses com correção de Holm
 - Tableau Public
 - Jupyter Notebook
+- Ambiente usado: Python 3.9 (plataforma da TripleTen)
 
 ## 📁 Estrutura
 
@@ -42,7 +43,14 @@ pip install pandas numpy matplotlib scipy jupyter
 jupyter notebook call_me_maybe_analise.ipynb
 ```
 
-Os dados originais (`telecom_dataset_us.csv` e `telecom_clients_us.csv`) foram fornecidos pela TripleTen e não estão neste repositório.
+Os dados originais (`telecom_dataset_us.csv` e `telecom_clients_us.csv`) foram fornecidos pela TripleTen e não estão neste repositório. O notebook lê esses arquivos na pasta `/datasets/`; para rodar localmente, coloque os CSVs nessa pasta ou ajuste os caminhos nas células de carregamento.
+
+## ⚠️ Limitações e próximos passos
+
+- A regra é uma triagem para investigação, não um diagnóstico nem motivo de punição.
+- Os testes mostram associação, não causa: a correlação entre volume e espera não prova lentidão individual.
+- Quando uma hipótese não foi rejeitada, não foi detectada diferença nas condições analisadas. Isso não prova que os grupos sejam iguais.
+- Próximo passo: validar a lista com os supervisores, considerando função, tipo de chamada e contexto de cada operador, e acompanhar mensalmente a lista e a parcela de perdas sem operador.
 
 ## 📫 Contato
 
